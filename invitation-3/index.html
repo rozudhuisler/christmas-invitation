@@ -93,9 +93,9 @@ article{z-index:5}
 @media(max-aspect-ratio:3/4){h1{font-size:min(16vw,9vh);white-space:normal;text-align:center;width:96%;line-height:1.06;top:65%}#hint{bottom:10%}}
 @media(prefers-reduced-motion:reduce){#dust{display:none}*{animation:none!important}}
 
-#music{position:fixed;left:5%;top:max(26px,env(safe-area-inset-top));z-index:10;color:#ffefd2;background:#180d0673;border:1px solid #ffe2a86b;border-radius:24px;display:flex;align-items:center;gap:7px;padding:0 14px;height:38px;font:12px system-ui;letter-spacing:.04em}
-#music svg{width:16px;height:16px;fill:currentColor}
-#music[aria-pressed=true]{color:#ffdb8a;border-color:#ffdb8aaa}
+
+
+
 </style>
 <link rel="preload" href="glass.png" as="image">
 <main>
@@ -109,8 +109,8 @@ article{z-index:5}
 <h1 lang="en">Christmas Invitation</h1>
 <article><div class="paper"></div><div class="ink"><small>December 24</small><p>크리스마스 선물<br>준비 되셨나요?<br><br>24일날 만나요~</p><button id="again" aria-label="처음부터 다시 보기">↻</button></div></article>
 </main>
-<audio id="carol" src="carol.wav" preload="auto" loop></audio>
-<button id="music" aria-label="징글벨 배경음악" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L22 2V17a4 3 0 1 1-2-2.6V7L11 9V19a4 3 0 1 1-2-2.6Z"/></svg><span>캐럴 켜기</span></button>
+<audio id="carol" src="carol.wav" preload="auto" autoplay loop></audio>
+
 <canvas></canvas>
 <script>
 const $=s=>document.querySelector(s), scene=$('main'),star=$('#star'),house=$('#house'),room=$('#room'),canvas=$('body>canvas'),ctx=canvas.getContext('2d')
@@ -406,25 +406,16 @@ Promise.all([...document.images].map(img=>img.decode())).then(()=>{
  play()
 },play)
 
-const song=$('#carol'),music=$('#music')
+
+const song=$('#carol')
+try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}
 song.volume=.55
-let musicWanted=true
-function syncMusic(){
- const on=!song.paused
- music.setAttribute('aria-pressed',String(on))
- music.querySelector('span').textContent=on?'캐럴 끄기':'캐럴 켜기'
-}
 function startMusic(){
- if(musicWanted&&song.paused&&!document.hidden)song.play().catch(syncMusic)
+ if(song.paused&&!document.hidden)song.play().catch(()=>{})
 }
-song.addEventListener('playing',syncMusic)
-song.addEventListener('pause',syncMusic)
-music.onclick=()=>{
- musicWanted=song.paused
- if(musicWanted)startMusic()
- else song.pause()
+for(const type of ['click','touchend','keydown']){
+ document.addEventListener(type,startMusic,{capture:true,passive:true})
 }
-document.addEventListener('click',e=>{if(!music.contains(e.target))startMusic()},true)
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)song.pause()
  else startMusic()
