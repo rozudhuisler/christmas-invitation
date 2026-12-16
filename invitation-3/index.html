@@ -11,13 +11,13 @@ main,canvas,#veil,#shade{position:fixed;inset:0;overflow:hidden;pointer-events:n
 main{background:#190d06;opacity:0;pointer-events:auto}
 #house,#room,#star,h1,article{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 #house{aspect-ratio:1.5;pointer-events:none}
-#wall{width:100%;height:100%;display:block;clip-path:polygon(0 0,0 100%,100% 100%,100% 0,0 0,31.4% 22.3%,68.3% 22.3%,68.3% 73.6%,31.4% 73.6%,31.4% 22.3%,0 0)}
+#wall{width:100%;height:100%;display:block;clip-path:polygon(0 0,0 100%,100% 100%,100% 0,0 0,31.3% 22.3%,68.6% 22.3%,68.6% 73.6%,31.4% 73.6%,31.3% 22.3%,0 0)}
 
 #frame{position:absolute;top:22%;left:31.2%;width:574px;height:532px;transform-origin:0 0;perspective:940px;box-shadow:0 0 34px #ffb86033}
 i{position:absolute;width:287px;height:100%;transform-origin:left;transform-style:preserve-3d}
 i+i{right:0;transform-origin:right}
 .glass{position:absolute;inset:14px 5px 14px 13px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(9,1fr);backdrop-filter:blur(3px) saturate(1.35);background:linear-gradient(115deg,#d9edff44,transparent 40%,#efcda214),radial-gradient(ellipse,transparent 42%,#9fb8c377);box-shadow:inset 0 0 24px #091627bb;transform:translateZ(-12px);overflow:hidden}
-.glass:before{content:"";position:absolute;inset:-10%;background:url(wall.png) var(--pos) center/auto 125%;filter:blur(3px);opacity:var(--reflection);mix-blend-mode:screen}
+.glass:before{content:"";position:absolute;inset:-10%;background:url(wall.png?v=4) var(--pos) center/auto 125%;filter:blur(3px);opacity:var(--reflection);mix-blend-mode:screen}
 
 i+i .glass{inset:14px 13px 14px 5px}
 .glass div{position:relative;border:1.6px solid #675d52;box-shadow:inset 1px 2px 2px #ffefd8aa,inset -2px -2px 3px #140f0abb,0 1px 2px #171411;overflow:hidden}
@@ -25,16 +25,16 @@ i+i .glass{inset:14px 13px 14px 5px}
 .glass div:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 65% 70%,#ffd68f22,transparent 50%,#2a1f1688);border-radius:5px}
 i+i .glass:before{background-position:right var(--pos) top 50%}
 b{position:absolute;transform-style:preserve-3d}
-b span{position:absolute;inset:0;background:linear-gradient(90deg,#140c08aa,#ab806844 12%,#1b141255 20%,#140b0566 75%,#c2996855 90%,#100906aa),url(wall.png) -420px -202px;box-shadow:inset 1px 1px 2px #b48e6b88,inset -2px -2px 3px #080402;backface-visibility:hidden}
+b span{position:absolute;inset:0;background:linear-gradient(90deg,#140c08aa,#ab806844 12%,#1b141255 20%,#140b0566 75%,#c2996855 90%,#100906aa),url(wall.png?v=4) -420px -202px;box-shadow:inset 1px 1px 2px #b48e6b88,inset -2px -2px 3px #080402;backface-visibility:hidden}
 b span:nth-child(2){transform:translateZ(-26px) rotateY(180deg)}
-b span:nth-child(n+3){width:26px;transform-origin:left;transform:rotateY(90deg);background:linear-gradient(90deg,#130c08,#67412999,#e6a35699),url(wall.png) -433px -187px}
+b span:nth-child(n+3){width:26px;transform-origin:left;transform:rotateY(90deg);background:linear-gradient(90deg,#130c08,#67412999,#e6a35699),url(wall.png?v=4) -433px -187px}
 b span:nth-child(4){left:100%} b span:nth-child(n+3){backface-visibility:visible}
-b.cross span{background:linear-gradient(#ad9379aa,#19110d88 18%,#28150644 75%,#0c0703 88%,#ad7447),url(wall.png) -520px -182px}
+b.cross span{background:linear-gradient(#ad9379aa,#19110d88 18%,#28150644 75%,#0c0703 88%,#ad7447),url(wall.png?v=4) -520px -182px}
 em{position:absolute;width:9px;height:36px;top:17%;left:-4px;border-radius:3px;background:linear-gradient(90deg,#21140a,#cfa761,#644221,#1d140c);box-shadow:0 2px 4px black;transform:translateZ(4px)}
 em+em{top:78%}i+i em{left:auto;right:-4px}
 #room{pointer-events:none;aspect-ratio:1.5}
 #room img{display:block;width:100%}
-#room:before{content:"";position:absolute;bottom:99.98%;width:100%;height:35%;background:linear-gradient(#120700,transparent),url(room.png?v=3) top center/100% 300%;transform:scaleY(-1);background-image:linear-gradient(transparent,#140800 45%),url(room.png?v=3)}
+#room:before{content:"";position:absolute;bottom:99.98%;width:100%;height:35%;background:linear-gradient(#120700,transparent),url(room.png?v=4) top center/100% 2600%;transform:scaleY(-1);background-image:linear-gradient(transparent,#140800 45%),url(room.png?v=4)}
 #lights{position:absolute;mix-blend-mode:screen}
 button{background:none;border:0;color:inherit;cursor:pointer;padding:0}
 #star{aspect-ratio:1;transition:opacity 1s,filter 1.2s;filter:drop-shadow(0 0 14px #ffbb5099)}
@@ -46,12 +46,27 @@ button{background:none;border:0;color:inherit;cursor:pointer;padding:0}
 h1{top:66%;font:400 min(9vw,11vh)/1.3 'Great Vibes','Segoe Script',cursive;white-space:nowrap;margin:0;text-shadow:0 2px 18px #240700,0 1px 5px #210701;opacity:0;transition:opacity 1.5s;pointer-events:none}
 .ready h1{opacity:1}
 .open h1,.open #star{opacity:0;filter:blur(15px);pointer-events:none}
-article{width:min(88vw,550px,104vh);aspect-ratio:1.23;display:grid;place-content:center;text-align:center;opacity:0;visibility:hidden;transform:translate(-50%,-32%) rotate(-5deg) scale(.85);transition:opacity 1.3s,transform 1.6s,visibility 1.6s;background:radial-gradient(ellipse,#fff1c9,#eac68e 80%,#b88347);box-shadow:inset 0 0 28px #874414aa,0 20px 70px #130600aa;color:#71401f;font:700 min(4.3vw,26px,5vh)/2 'Nanum Myeongjo',serif;text-shadow:0 1px 1px #fff9db,0 -1px 1px #492004}
-article:before{content:"";position:absolute;inset:5%;border:4px double #96613088}
-article:after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.47' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.55' d='M0 0h200v200H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply;pointer-events:none}
-.open article{visibility:visible;opacity:1;transform:translate(-50%,-50%);transition-delay:.55s}
-small{font:normal 1.15em Georgia;color:#9c642b}
-#again{position:absolute;right:7%;top:7%;font:normal 1em Georgia;padding:.2em}
+
+article{width:min(96vw,61vh,580px);aspect-ratio:2/3;opacity:0;visibility:hidden;transition:opacity .55s,visibility .55s;filter:drop-shadow(0 14px 28px #100400cc);text-align:center;color:#693419;font:700 min(5vw,3.25vh,30px)/1.85 'Nanum Myeongjo',serif;text-shadow:0 -1px 1px #381704,0 1px 1px #fff4ca}
+.open article{visibility:visible;opacity:1;transition-delay:.55s}
+.paper,article:before,article:after{content:"";position:absolute;inset:0;background:url(scroll.png) center/100% 100%;pointer-events:none;transition:transform 1.25s .83s cubic-bezier(.22,.64,.22,1),clip-path 1.25s .83s cubic-bezier(.22,.64,.22,1)}
+.paper{clip-path:inset(49% 0)}
+article:before{clip-path:inset(0 0 85%);transform:translateY(37%);z-index:1}
+article:after{clip-path:inset(86% 0 0);transform:translateY(-37%)}
+.open .paper{clip-path:inset(14% 0 13%)}
+.open article:before,.open article:after{transform:none}
+.ink{position:absolute;inset:18% 10%;display:grid;place-content:center;opacity:0;transition:opacity .6s;z-index:2}
+.open .ink{opacity:1;transition-delay:1.68s}
+.ink small{font:normal 1.55em 'Great Vibes',cursive;color:#833320}
+#again{font:normal .9em Georgia;padding:.4em;color:#7f4926}
+.glass canvas{display:none;position:absolute}
+.glass.traced canvas{display:block}
+.glass.traced div,.glass.traced:before{display:none}
+.glass.traced{background:#3220132b;backdrop-filter:none}
+#cheer{position:absolute;inset:0;opacity:0;transition:opacity .12s}
+#game{position:absolute}
+#world{background:#160e0b}#world:before{content:"";position:absolute;inset:-8%;background:url(room.png?v=4) center/cover;filter:blur(30px) brightness(.35)}
+#wall{filter:sepia(.19) saturate(.85)}
 canvas{width:100%;height:100%}
 
 #world{position:absolute;inset:0;transform:scale(1.025);transition:transform 1s ease-out}
@@ -80,15 +95,15 @@ article{z-index:5}
 </style>
 <link rel="preload" href="glass.png" as="image">
 <main>
-<div id="world"><div id="room"><img src="room.png?v=3" alt=""><canvas id="lights" width="1536" height="1024"></canvas></div>
+<div id="world"><div id="room"><img src="room.png?v=4" alt=""><img id="cheer" src="cheer.png" alt=""><canvas id="game" width="1536" height="1024"></canvas><canvas id="lights" width="1536" height="1024"></canvas></div>
 <div id="cast"></div><div id="shade"></div>
 <button id="star" disabled aria-label="별을 눌러 초대장 열기"><img src="star.png?v=2" alt="황동 별 장식"></button>
-<div id="house"><img id="wall" src="wall.png" alt=""><div id="frame"><i></i><i></i></div></div>
+<div id="house"><img id="wall" src="wall.png?v=4" alt=""><div id="frame"><i></i><i></i></div></div>
 </div><div id="dust" aria-hidden="true"></div>
 <button id="skip" aria-label="연출 건너뛰기">SKIP  ››</button><div id="date">DECEMBER　24</div>
 <div id="hint">✧　별을 터치하세요　✧</div>
 <h1 lang="en">Christmas Invitation</h1>
-<article><small>✧　✦　✧</small><p>크리스마스 선물 준비 되셨나요?<br>24일날 만나요~</p><small>❦</small><button id="again" aria-label="처음부터 다시 보기">↻</button></article>
+<article><div class="paper"></div><div class="ink"><small>December 24</small><p>크리스마스 선물<br>준비 되셨나요?<br><br>24일날 만나요~</p><button id="again" aria-label="처음부터 다시 보기">↻</button></div></article>
 </main>
 <canvas></canvas>
 <script>
@@ -138,12 +153,118 @@ function snow(t){
 }
 function size(){
  w=canvas.width=innerWidth;h=canvas.height=innerHeight
- if(scene.classList.contains('ready'))draw(13)
+ if(scene.classList.contains('ready'))draw(17)
 }
 size();addEventListener('resize',size)
 function ease(t,a,b){let x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)}
+function makeGlass(pane,side){
+ const c=document.createElement('canvas')
+ c.width=384;c.height=720
+ const gl=c.getContext('webgl2',{alpha:true,antialias:false,preserveDrawingBuffer:true})
+ if(!gl)return null
+ const program=gl.createProgram()
+ function compile(kind,src){
+  const sh=gl.createShader(kind)
+  gl.shaderSource(sh,src);gl.compileShader(sh)
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh))
+  gl.attachShader(program,sh)
+ }
+ compile(gl.VERTEX_SHADER,`#version 300 es
+ out vec2 uv;
+ void main(){
+ vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));
+ uv=vec2(p.x,1.-p.y);
+ gl_Position=vec4(2.*p-1.,0.,1.);
+ }`)
+ compile(gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;
+ in vec2 uv;
+ out vec4 color;
+ uniform sampler2D indoor,outdoor;
+ uniform float side,angle,ratio,shift;
+ vec3 rotateY(vec3 v,float a){
+ float s=sin(a),c=cos(a);
+ return vec3(v.x*c+v.z*s,v.y,v.z*c-v.x*s);
+ }
+ vec2 ripple(vec2 q,float seed){
+ vec2 p=q*6.283+seed;
+ return vec2(sin(p.x*1.6+sin(p.y*2.3))+0.48*cos(p.y*3.1+p.x*2.7),
+ cos(p.y*1.7+cos(p.x*2.1))+0.51*sin(p.x*3.4-p.y*2.6));
+ }
+ void main(){
+ vec2 tile=uv*vec2(5.,9.);
+ vec2 q=fract(tile)-.5;
+ float seed=dot(floor(tile),vec2(7.27,13.41))+side*5.;
+ float edge=max(abs(q.x),abs(q.y));
+ vec2 bevel=sign(q)*smoothstep(vec2(.39),vec2(.492),abs(q));
+ vec3 pos=vec3(287.*side,(uv.y-.5)*504.,0.)+
+ rotateY(vec3((uv.x-.5)*269.-side*139.5,0.,-12.),angle);
+ vec3 ray=normalize(pos-vec3(0.,0.,940.));
+ vec3 normal=rotateY(normalize(vec3(.071*ripple(q,seed)+.53*bevel,1.)),angle);
+ if(dot(ray,normal)>0.)normal=-normal;
+ vec3 inside=refract(ray,normal,1./1.515);
+ vec3 axis=rotateY(vec3(0.,0.,1.),angle);
+ float depth=21./max(.24,abs(dot(inside,axis)));
+ vec3 exitPoint=pos+inside*depth;
+ vec3 back=rotateY(normalize(vec3(.039*ripple(q.yx,seed+4.),1.)),angle);
+ if(dot(inside,back)>0.)back=-back;
+ vec3 transmitted=refract(inside,back,1.515);
+ vec3 reflected=reflect(ray,normal);
+ float fresnel=.042+.958*pow(1.-clamp(-dot(ray,normal),0.,1.),5.);
+ if(transmitted.z>=-.04)fresnel=1.;
+ vec2 hit=exitPoint.xy+transmitted.xy*(175.+exitPoint.z)/max(.04,-transmitted.z);
+ vec2 st=vec2(.502,.5+shift)+hit*.843*ratio/vec2(1.5,1.);
+ vec3 warm=textureLod(indoor,clamp(st,.001,.999),1.65+edge*1.8).rgb;
+ vec2 sky=vec2(.16+.136*sin(reflected.x*3.8),.49+.45*sin(reflected.y*3.2));
+ vec3 cold=textureLod(outdoor,sky,3.).rgb*vec3(.91,1.07,1.26);
+ cold+=vec3(.41,.53,.68)*max(0.,.42-reflected.y);
+ vec3 light=sqrt(mix(warm*warm*1.16,cold*cold,fresnel));
+ light+=vec3(.92,.94,1.)*(.24*pow(max(0.,dot(reflected,normalize(vec3(-.48,-.53,.7)))),32.)+.12*length(bevel));
+ float seam=smoothstep(.462,.484,edge);
+ color=vec4(mix(light,vec3(.21,.19,.16)+.12*max(0.,-q.y),seam),mix(.79,1.,max(seam,fresnel)));
+ }`)
+ gl.linkProgram(program)
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+ gl.useProgram(program)
+ const loc=name=>gl.getUniformLocation(program,name)
+ ;[room.querySelector('img'),$('#wall')].forEach((img,n)=>{
+ gl.activeTexture(gl.TEXTURE0+n)
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)
+ gl.generateMipmap(gl.TEXTURE_2D)
+ gl.uniform1i(loc(n?'outdoor':'indoor'),n)
+ })
+ gl.uniform1f(loc('side'),side)
+ const a=loc('angle'),r=loc('ratio'),b=loc('shift')
+ const glass=pane.querySelector('.glass')
+ glass.append(c);glass.classList.add('traced')
+ c.addEventListener('webglcontextlost',()=>glass.classList.remove('traced'))
+ return (angle,ratio,shift)=>{
+ gl.uniform1f(a,angle);gl.uniform1f(r,ratio);gl.uniform1f(b,shift)
+ gl.drawArrays(gl.TRIANGLES,0,3)
+ }
+}
+
+let rays=[]
+const game=$('#game').getContext('2d')
+function toss(t){
+ game.clearRect(0,0,1536,1024)
+ $('#cheer').style.opacity=t>9.35?1:0
+ if(t<7.55||t>13)return
+ const u=Math.min(1,(t-7.55)/1.45),x=689+83*(2*u-u*u)
+ const f=u<.6?u/.6:u<.86?(u-.6)/.26:(u-.86)/.14
+ const y=559+165*Math.min(1,u/.6)-4*f*(1-f)*(u<.6?137:u<.86?47:13)
+ game.save();game.fillStyle='#481a0d55';game.beginPath();game.ellipse(x,740,18,6,0,0,7);game.fill()
+ game.translate(x,y);game.rotate(13.2*(u-1)-.17)
+ game.fillStyle='#995420';game.fillRect(-16,-12,32,32)
+ game.fillStyle='#fff0c9';game.beginPath();game.roundRect(-16,-16,32,32,5);game.fill()
+ game.fillStyle='#762a19'
+ for(let i=0;i<(u===1?6:1+Math.floor(u*18)%6);i++){game.beginPath();game.arc(i%2?8:-8,Math.floor(i/2)*9-9,2.7,0,7);game.fill()}
+ game.restore()
+}
 function draw(t){
- const entry=ease(t,1,8),focus=ease(t,9.6,12.2),move=ease(t,7.45,12)
+ toss(t)
+ const entry=ease(t,1,8),focus=ease(t,13.3,16),move=ease(t,11.3,15.8)
  const base=Math.max(w,h*1.5),facade=base*Math.pow(3.1,entry)
  house.style.width=facade+'px'
 
@@ -155,12 +276,16 @@ function draw(t){
  pane.style.setProperty('--reflection',.18+.38*f)
  })
  house.style.opacity=1-ease(t,6.8,7.8)
- const wide=base*(.36+.31*ease(t,1.5,6.45)),rh=wide*Math.pow(Math.max(2.5*h,1.32*w)/wide,move)
 
- const diameter=Math.min(.126*rh,.32*h,.54*w),offset=(.5-126/1024)*rh+.15*diameter
- const y=Math.max(.105*h,h*.5-offset)*(1-move)+.35*h*move
+ const zoom=ease(t,5.8,7.35),wide=base*(.36+.31*ease(t,1.5,6.45))
+ const view=Math.min(w*.88,h*1.02)
+ const rh=(wide*(1-zoom)+view*zoom)*(1-move)+Math.max(2.55*h,1.2*w)*move
+ const diameter=Math.min(.107*rh,.30*h,.5*w),offset=(.5-80/1024)*rh+.15*diameter
+ const y=Math.max(.073*h,h*.5-offset)*(1-move)+.35*h*move
  room.style.width=rh*1.5+'px';room.style.top=y+offset+'px'
- room.style.left=(w*.5)+'px'
+ room.style.left=(w*.5-rh*.008*move)+'px'
+ star.style.left=(w*.5+rh*.008*(1-move))+'px'
+ if(t<7.85)rays.forEach((render,j)=>render?.((j?1:-1)*1.728*ease(t,3.25+j*.24,6.55+j*.13),facade/(1536*rh),(h*.5-y-offset)/rh))
  room.style.filter='blur('+(focus*8+3.8*(1-ease(t,3.3,5.4)))+'px) brightness('+(1.1-.34*focus)+')'
  $('#shade').style.opacity=focus
  star.style.width=diameter+'px';star.style.top=y+'px'
@@ -223,8 +348,8 @@ function createLights(layer,fireplace,lights,candles,lamp){
  return render
 }
 
-const renderLight=createLights($('#lights'),[85,733,90,121],
-[[779,225],[699,308],[684,341],[832,334],[694,364],[794,347],[787,394],[844,437],[757,453],[812,484],[692,489],[681,519],[841,537],[664,557],[690,566],[785,616],[699,633],[821,639],[835,662],[765,683],[720,677],[744,694],[637,744],[683,767],[746,766],[811,776],[967,748],[138,407],[174,422],[282,416],[398,436],[378,517],[1141,662]],[[228,293],[264,312]],[1226,423,185])
+const renderLight=createLights($('#lights'),[177,492,94,105],
+[[762,139],[812,134],[707,167],[732,191],[802,212],[872,199],[683,232],[701,254],[736,268],[782,275],[811,260],[840,241],[881,250],[905,298],[865,306],[816,341],[780,357],[728,367],[684,411],[719,436],[753,457],[858,445],[934,404],[617,305],[655,339],[1426,467]],[[185,197]],[177,494,238])
 function animateLight(ms){
  if(!document.hidden&&!scene.classList.contains('open'))renderLight(ms)
  requestAnimationFrame(animateLight)
@@ -233,17 +358,17 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame
 function loop(now){
  const t=(now-start)/1000
  draw(t)
- if(t<12.3)raf=requestAnimationFrame(loop)
+ if(t<16.2)raf=requestAnimationFrame(loop)
  else{scene.classList.add('ready');star.disabled=false;house.style.display='none'}
 }
 function play(){
  cancelAnimationFrame(raf);scene.className='';house.style.display='';star.disabled=true
- start=performance.now()-(matchMedia('(prefers-reduced-motion: reduce)').matches?13000:0)
+ start=performance.now()-(matchMedia('(prefers-reduced-motion: reduce)').matches?17000:0)
  raf=requestAnimationFrame(loop)
 }
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-$('#skip').onclick=()=>{cancelAnimationFrame(raf);start=performance.now()-13500;loop(performance.now())}
+$('#skip').onclick=()=>{cancelAnimationFrame(raf);start=performance.now()-17500;loop(performance.now())}
 if(!reduced){
  for(let i=0;i<38;i++){
   const mote=document.createElement('span'),r=1+random()*3
@@ -270,8 +395,12 @@ if(!reduced){
 }
 star.onclick=()=>{scene.classList.add('open');star.disabled=true}
 $('#again').onclick=play
-Promise.all([...document.images].map(img=>img.decode())).then(play,play)
+Promise.all([...document.images].map(img=>img.decode())).then(()=>{
+ rays=panes.map((p,i)=>{try{return makeGlass(p,i?1:-1)}catch(e){console.warn(e);return null}})
+ play()
+},play)
 </script>
 </html>
+
 
 
