@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Invitation · 12.24</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nanum+Myeongjo:wght@700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#191b1e;color:#ffefd2;overflow:hidden}
+main,canvas,#veil,#shade{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+main{background:#190d06;opacity:0;pointer-events:auto}
+#house,#room,#star,h1,article{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#house{aspect-ratio:1.5;pointer-events:none}
+#wall{width:100%;height:100%;display:block;clip-path:polygon(0 0,0 100%,100% 100%,100% 0,0 0,31.4% 22.3%,68.3% 22.3%,68.3% 73.6%,31.4% 73.6%,31.4% 22.3%,0 0)}
+#frame{position:absolute;inset:22% 31.5% 26.2% 31.2%;perspective:1000px;box-shadow:0 0 42px #ffc87844}
+i{position:absolute;width:50.1%;height:100%;transform-origin:left;background:linear-gradient(118deg,#cfdeef44,transparent 45%,#f4eaff12),linear-gradient(#ffce8d14,#fee0ae14);box-shadow:inset 0 0 35px #0d1724aa;border:solid #33251e;border-width:var(--rail);outline:1px solid #100e0a}
+i+i{right:0;transform-origin:right}
+i:before{content:"";position:absolute;left:0;right:0;top:49%;height:4%;background:linear-gradient(#70513c,#251e1a 30%,#171312 80%,#955e32);box-shadow:0 3px 7px #0006}
+#room{display:block;pointer-events:none}
+button{background:none;border:0;color:inherit;cursor:pointer;padding:0}
+#star{aspect-ratio:1;transition:opacity 1s,filter 1.2s;filter:drop-shadow(0 0 14px #ffbb5099)}
+#star img{width:100%;display:block;transition:transform .6s}
+#star:hover img{transform:scale(1.06)}
+#star:enabled:after{content:"";position:absolute;inset:26% 20% 54% 60%;background:#fff8df;clip-path:polygon(50% 0,56% 43%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 43%);animation:shine 2.8s infinite}
+@keyframes shine{0%,65%,100%{transform:scale(0)}80%{transform:scale(1.25)}}
+#shade{background:radial-gradient(ellipse at 50% 38%,transparent 15%,#11030177 80%,#070200bb)}
+h1{top:66%;font:400 min(9vw,11vh)/1.3 'Great Vibes','Segoe Script',cursive;white-space:nowrap;margin:0;text-shadow:0 2px 18px #240700,0 1px 5px #210701;opacity:0;transition:opacity 1.5s;pointer-events:none}
+.ready h1{opacity:1}
+.open h1,.open #star{opacity:0;filter:blur(15px);pointer-events:none}
+article{width:min(88vw,550px,104vh);aspect-ratio:1.23;display:grid;place-content:center;text-align:center;opacity:0;visibility:hidden;transform:translate(-50%,-32%) rotate(-5deg) scale(.85);transition:opacity 1.3s,transform 1.6s,visibility 1.6s;background:radial-gradient(ellipse,#fff1c9,#eac68e 80%,#b88347);box-shadow:inset 0 0 28px #874414aa,0 20px 70px #130600aa;color:#71401f;font:700 min(4.3vw,26px,5vh)/2 'Nanum Myeongjo',serif;text-shadow:0 1px 1px #fff9db,0 -1px 1px #492004}
+article:before{content:"";position:absolute;inset:5%;border:4px double #96613088}
+article:after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.47' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.55' d='M0 0h200v200H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply;pointer-events:none}
+.open article{visibility:visible;opacity:1;transform:translate(-50%,-50%);transition-delay:.55s}
+small{font:normal 1.15em Georgia;color:#9c642b}
+#again{position:absolute;right:7%;top:7%;font:normal 1em Georgia;padding:.2em}
+canvas{width:100%;height:100%}
+</style>
+<main>
+<img id="room" src="room.png" alt="">
+<div id="shade"></div>
+<button id="star" disabled aria-label="별을 눌러 초대장 열기"><img src="star.png" alt=""></button>
+<div id="house"><img id="wall" src="wall.png" alt=""><div id="frame"><i></i><i></i></div></div>
+<h1 lang="en">Christmas Invitation</h1>
+<article><small>✧　✦　✧</small><p>크리스마스 선물 준비 되셨나요?<br>24일날 만나요~</p><small>❦</small><button id="again" aria-label="처음부터 다시 보기">↻</button></article>
+</main>
+<canvas></canvas>
+<script>
+const $=s=>document.querySelector(s), scene=$('main'),star=$('#star'),house=$('#house'),room=$('#room'),canvas=$('canvas'),ctx=canvas.getContext('2d')
+let w,h,start,raf
+const flakes=Array.from({length:450},()=>[Math.random(),Math.random(),Math.random()**2,Math.random()*7])
+function size(){
+ w=canvas.width=innerWidth;h=canvas.height=innerHeight
+ if(scene.classList.contains('ready'))draw(12)
+}
+size();addEventListener('resize',size)
+function ease(t,a,b){let x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)}
+function draw(t){
+ const entry=ease(t,1,8),focus=ease(t,7.6,10.4),move=ease(t,1.6,10)
+ const base=Math.max(w,h*1.5),facade=base*Math.pow(3.1,entry)
+ house.style.width=facade+'px'
+ house.style.setProperty('--rail',facade*.004+'px')
+ const angle=106*ease(t,3.7,6.8)
+ $('i').style.transform='rotateY('+angle+'deg)'
+ $('i+i').style.transform='rotateY('+(-angle)+'deg)'
+ house.style.opacity=1-ease(t,6.4,7.8)
+ const rh=base*.37*Math.pow(Math.max(2.35*h,1.3*w)/(base*.37),move)
+ const y=h*.5-(.30*rh)*(1-move)-h*.15*move
+ room.style.width=rh*1.5+'px';room.style.top=y+.30*rh+'px'
+ room.style.filter='blur('+focus*10+'px) brightness('+(1.1-.34*focus)+')'
+ $('#shade').style.opacity=focus
+ star.style.width=Math.min(.15*rh,.32*h,.54*w)+'px';star.style.top=y+'px'
+ scene.style.opacity=ease(t,.45,3.1)
+ canvas.style.opacity=1-ease(t,4,7)
+ if(t<7){
+ ctx.clearRect(0,0,w,h)
+ for(const [a,b,z,d] of flakes){
+ const x=((a*w+t*(25+z*67)+Math.sin(t+d)*36+w)%(w+20))-10
+ const yy=((b*h+t*(44+z*160))%(h+20))-10
+ ctx.fillStyle='rgba(244,249,255,'+(.23+.58*z)+')'
+ ctx.beginPath();ctx.ellipse(x,yy,.6+z*2.5,1+z*4,-.45,0,7);ctx.fill()
+ }
+ }
+}
+function loop(now){
+ const t=(now-start)/1000
+ draw(t)
+ if(t<10.5)raf=requestAnimationFrame(loop)
+ else{scene.classList.add('ready');star.disabled=false;house.style.display='none'}
+}
+function play(){
+ cancelAnimationFrame(raf);scene.className='';house.style.display='';star.disabled=true
+ start=performance.now()-(matchMedia('(prefers-reduced-motion: reduce)').matches?11000:0)
+ requestAnimationFrame(loop)
+}
+star.onclick=()=>{scene.classList.add('open');star.disabled=true}
+$('#again').onclick=play
+Promise.all([...document.images].map(img=>img.decode())).then(play,play)
+</script>
+</html>
