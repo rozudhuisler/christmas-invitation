@@ -32,7 +32,10 @@ b span:nth-child(4){left:100%} b span:nth-child(n+3){backface-visibility:visible
 b.cross span{background:linear-gradient(#ad9379aa,#19110d88 18%,#28150644 75%,#0c0703 88%,#ad7447),url(wall.png) -520px -182px}
 em{position:absolute;width:9px;height:36px;top:17%;left:-4px;border-radius:3px;background:linear-gradient(90deg,#21140a,#cfa761,#644221,#1d140c);box-shadow:0 2px 4px black;transform:translateZ(4px)}
 em+em{top:78%}i+i em{left:auto;right:-4px}
-#room{display:block;pointer-events:none}
+#room{pointer-events:none;aspect-ratio:1.5}
+#room img{display:block;width:100%}
+#room:before{content:"";position:absolute;bottom:99.98%;width:100%;height:35%;background:linear-gradient(#120700,transparent),url(room.png?v=3) top center/100% 300%;transform:scaleY(-1);background-image:linear-gradient(transparent,#140800 45%),url(room.png?v=3)}
+#lights{position:absolute;mix-blend-mode:screen}
 button{background:none;border:0;color:inherit;cursor:pointer;padding:0}
 #star{aspect-ratio:1;transition:opacity 1s,filter 1.2s;filter:drop-shadow(0 0 14px #ffbb5099)}
 #star img{width:100%;display:block;transition:transform .6s}
@@ -50,19 +53,46 @@ article:after{content:"";position:absolute;inset:0;background:url("data:image/sv
 small{font:normal 1.15em Georgia;color:#9c642b}
 #again{position:absolute;right:7%;top:7%;font:normal 1em Georgia;padding:.2em}
 canvas{width:100%;height:100%}
+
+#world{position:absolute;inset:0;transform:scale(1.025);transition:transform 1s ease-out}
+#cast{position:absolute;inset:0;pointer-events:none}
+#skip,#hint,#date{position:absolute;z-index:3;font:12px Georgia,serif;letter-spacing:.18em;text-shadow:0 2px 5px #130500;transition:opacity .8s}
+#skip{right:5%;top:max(26px,env(safe-area-inset-top));border:1px solid #ffe2a86b;border-radius:22px;padding:10px 16px;background:#180d064d}
+#hint,#date{left:50%;transform:translateX(-50%);white-space:nowrap;opacity:0;pointer-events:none}
+#hint{bottom:12%;font:13px system-ui;letter-spacing:.13em}
+#date{top:9%;color:#f7d398}
+#date:before,#date:after{content:'';display:inline-block;width:42px;height:1px;background:linear-gradient(90deg,transparent,#f8ce83);vertical-align:middle;margin:0 14px}
+#date:after{transform:rotate(180deg)}
+.ready #skip{visibility:hidden}
+.ready:not(.open) #date,.ready:not(.open) #hint{opacity:1;transition-delay:.6s}
+.ready #hint{animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{color:#d2ad76;filter:brightness(1.3)}}
+#dust{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1s}
+.ready #dust{opacity:1}
+#dust span,.spark{position:absolute;background:#ffe9ac;box-shadow:0 0 9px 2px #ffb23d88;border-radius:100%;pointer-events:none}
+.spark{z-index:8;width:3px;height:3px}
+#star:enabled:before{content:'';position:absolute;inset:-7%;background:radial-gradient(ellipse,#ffb72e66,transparent 68%);z-index:-1;animation:pulse 2.7s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(1.2)}}
+#star:active img{transform:scale(.93)}
+article{z-index:5}
+@media(max-aspect-ratio:3/4){h1{font-size:min(16vw,9vh);white-space:normal;text-align:center;width:96%;line-height:1.06;top:65%}#hint{bottom:10%}}
+@media(prefers-reduced-motion:reduce){#dust{display:none}*{animation:none!important}}
 </style>
 <link rel="preload" href="glass.png" as="image">
 <main>
-<img id="room" src="room.png?v=2" alt="">
-<div id="shade"></div>
-<button id="star" disabled aria-label="별을 눌러 초대장 열기"><img src="star.png?v=2" alt=""></button>
+<div id="world"><div id="room"><img src="room.png?v=3" alt=""><canvas id="lights" width="1536" height="1024"></canvas></div>
+<div id="cast"></div><div id="shade"></div>
+<button id="star" disabled aria-label="별을 눌러 초대장 열기"><img src="star.png?v=2" alt="황동 별 장식"></button>
 <div id="house"><img id="wall" src="wall.png" alt=""><div id="frame"><i></i><i></i></div></div>
+</div><div id="dust" aria-hidden="true"></div>
+<button id="skip" aria-label="연출 건너뛰기">SKIP  ››</button><div id="date">DECEMBER　24</div>
+<div id="hint">✧　별을 터치하세요　✧</div>
 <h1 lang="en">Christmas Invitation</h1>
 <article><small>✧　✦　✧</small><p>크리스마스 선물 준비 되셨나요?<br>24일날 만나요~</p><small>❦</small><button id="again" aria-label="처음부터 다시 보기">↻</button></article>
 </main>
 <canvas></canvas>
 <script>
-const $=s=>document.querySelector(s), scene=$('main'),star=$('#star'),house=$('#house'),room=$('#room'),canvas=$('canvas'),ctx=canvas.getContext('2d')
+const $=s=>document.querySelector(s), scene=$('main'),star=$('#star'),house=$('#house'),room=$('#room'),canvas=$('body>canvas'),ctx=canvas.getContext('2d')
 let w,h,start,raf
 
 const random=Math.random;
@@ -108,12 +138,12 @@ function snow(t){
 }
 function size(){
  w=canvas.width=innerWidth;h=canvas.height=innerHeight
- if(scene.classList.contains('ready'))draw(12)
+ if(scene.classList.contains('ready'))draw(13)
 }
 size();addEventListener('resize',size)
 function ease(t,a,b){let x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)}
 function draw(t){
- const entry=ease(t,1,8),focus=ease(t,7.6,10.4),move=ease(t,1.6,10)
+ const entry=ease(t,1,8),focus=ease(t,9.6,12.2),move=ease(t,7.45,12)
  const base=Math.max(w,h*1.5),facade=base*Math.pow(3.1,entry)
  house.style.width=facade+'px'
 
@@ -125,32 +155,123 @@ function draw(t){
  pane.style.setProperty('--reflection',.18+.38*f)
  })
  house.style.opacity=1-ease(t,6.8,7.8)
- const rh=base*.37*Math.pow(Math.max(2.35*h,1.3*w)/(base*.37),move)
+ const wide=base*(.36+.31*ease(t,1.5,6.45)),rh=wide*Math.pow(Math.max(2.5*h,1.32*w)/wide,move)
 
- const y=h*.5-(.32*rh)*(1-move)-h*.15*move
- room.style.width=rh*1.5+'px';room.style.top=y+.32*rh+'px'
- room.style.left=(w*.5-rh*.007)+'px'
+ const diameter=Math.min(.126*rh,.32*h,.54*w),offset=(.5-126/1024)*rh+.15*diameter
+ const y=Math.max(.105*h,h*.5-offset)*(1-move)+.35*h*move
+ room.style.width=rh*1.5+'px';room.style.top=y+offset+'px'
+ room.style.left=(w*.5)+'px'
  room.style.filter='blur('+(focus*8+3.8*(1-ease(t,3.3,5.4)))+'px) brightness('+(1.1-.34*focus)+')'
  $('#shade').style.opacity=focus
- star.style.width=Math.min(.125*rh,.32*h,.54*w)+'px';star.style.top=y+'px'
+ star.style.width=diameter+'px';star.style.top=y+'px'
  scene.style.opacity=ease(t,.45,3.1)
  canvas.style.opacity=1-ease(t,4,7)
  if(t<7)snow(t)
 }
+function createLights(layer,fireplace,lights,candles,lamp){
+ const g=layer.getContext('2d'),tau=Math.PI*2
+ const {sin,cos}=Math
+ function glow(x,y,r,strength,color='255,155,50'){
+  const grad=g.createRadialGradient(x,y,0,x,y,r)
+  for(const [u,v] of [[0,1],[.22,.58],[.57,.16],[1,0]])grad.addColorStop(u,'rgba('+color+','+v*strength+')')
+  g.fillStyle=grad;g.fillRect(x-r,y-r,r*2,r*2)
+ }
+ // Each flame follows a column of rising hot gas. The tip trails the base.
+ function flame(x,y,width,height,phase,t){
+  const path=new Path2D()
+  const length=height*(.8+.16*sin(phase+t*5.2)+.12*sin(t*8.7-phase*3)+.08*cos(t*12+phase))
+  for(const side of [1,-1]){
+   for(let j=0;j<=18;j++){
+    const u=side===1?j/18:1-j/18
+    const q=t*5-u*4+phase
+    const drift=width*u*(sin(q)*.75+.42*sin(q*1.83)+.27*cos(q*2.87))
+    const radius=width*(1-u)**.78*(.79+.18*sin(q*2)+.09*cos(q*3.1))
+    path.lineTo(x+drift+side*radius,y-u*length)
+   }
+  }
+  const grad=g.createLinearGradient(x,y,x,y-length)
+  grad.addColorStop(0,'#fff6bcca');grad.addColorStop(.33,'#ffc137b0')
+  grad.addColorStop(.71,'#ff610057');grad.addColorStop(1,'#f40a0000')
+  g.fillStyle=grad;g.fill(path)
+ }
+ let last=-100
+ function render(ms){
+  if(ms-last<32)return
+  last=ms
+  const t=ms/1000
+  g.clearRect(0,0,layer.width,layer.height)
+  g.globalCompositeOperation='lighter'
+  const [x,y,w,h]=fireplace
+  const heat=.68+.13*sin(t*5)+.1*sin(t*8.71)+.06*cos(t*12.9)
+  glow(x,y-h*.43,w*1.42,heat*.36,'255,106,21')
+  glow(x,y-h*.24,w*.62,heat*.38)
+  for(let i=0;i<12;i++){
+   const offset=(i-5.5)/12
+   flame(x+w*offset,y-h*.06*cos(i*3),w*(.026+.012*cos(i*8)),h*(1.16-Math.abs(offset))*(.88+.25*sin(i*5)),i*2.4,t)
+  }
+  for(const [i,[a,b]] of candles.entries()){
+   glow(a,b,36,.38+.08*sin(t*6+i)+.06*cos(t*9-i))
+   flame(a,b+5,2.7,18,i,t*.75)
+  }
+  for(const [i,[a,b]] of lights.entries()){
+   const k=(.5+.5*sin(t*(1.13+i%5*.21)+i*2.4+sin(t*.63+i)))**2
+   glow(a,b,25+i%4*3,.1+.34*k)
+   glow(a,b,5,.23+.57*k,'255,223,142')
+  }
+  glow(lamp[0],lamp[1],lamp[2],.16+.025*sin(t*1.65)+.009*sin(t*3.13))
+ }
+ return render
+}
+
+const renderLight=createLights($('#lights'),[85,733,90,121],
+[[779,225],[699,308],[684,341],[832,334],[694,364],[794,347],[787,394],[844,437],[757,453],[812,484],[692,489],[681,519],[841,537],[664,557],[690,566],[785,616],[699,633],[821,639],[835,662],[765,683],[720,677],[744,694],[637,744],[683,767],[746,766],[811,776],[967,748],[138,407],[174,422],[282,416],[398,436],[378,517],[1141,662]],[[228,293],[264,312]],[1226,423,185])
+function animateLight(ms){
+ if(!document.hidden&&!scene.classList.contains('open'))renderLight(ms)
+ requestAnimationFrame(animateLight)
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(animateLight)
 function loop(now){
  const t=(now-start)/1000
  draw(t)
- if(t<10.5)raf=requestAnimationFrame(loop)
+ if(t<12.3)raf=requestAnimationFrame(loop)
  else{scene.classList.add('ready');star.disabled=false;house.style.display='none'}
 }
 function play(){
  cancelAnimationFrame(raf);scene.className='';house.style.display='';star.disabled=true
- start=performance.now()-(matchMedia('(prefers-reduced-motion: reduce)').matches?11000:0)
- requestAnimationFrame(loop)
+ start=performance.now()-(matchMedia('(prefers-reduced-motion: reduce)').matches?13000:0)
+ raf=requestAnimationFrame(loop)
+}
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+$('#skip').onclick=()=>{cancelAnimationFrame(raf);start=performance.now()-13500;loop(performance.now())}
+if(!reduced){
+ for(let i=0;i<38;i++){
+  const mote=document.createElement('span'),r=1+random()*3
+  mote.style.cssText='width:'+r+'px;height:'+r+'px;left:'+random()*100+'%;top:'+random()*110+'%'
+  $('#dust').append(mote)
+  mote.animate([{opacity:0},{opacity:.74,offset:.45},{opacity:0,transform:'translate('+(random()-.5)*110+'px,-170px)'}],{duration:5200+random()*6800,delay:-random()*12000,iterations:Infinity})
+ }
+ function tilt(e){
+  if(!scene.classList.contains('ready'))return
+  const x=e.clientX/w-.5,y=e.clientY/h-.5
+  $('#world').style.transform='translate('+(-x*1.8)+'%,'+(-y*1.8)+'%) scale(1.025)'
+  $('#dust').style.transform='translate('+x*3+'%,'+y*3+'%)'
+ }
+ scene.addEventListener('pointermove',tilt)
+ scene.addEventListener('pointerdown',e=>{
+  tilt(e)
+  for(let i=0;i<14;i++){
+   const el=document.createElement('span'),a=i*2.4,d=18+random()*65
+   el.className='spark';el.style.left=e.clientX+'px';el.style.top=e.clientY+'px'
+   scene.append(el)
+   el.animate([{opacity:1},{opacity:0,transform:'translate('+d*Math.cos(a)+'px,'+d*Math.sin(a)+'px) scale(.2)'}],{duration:550+random()*550,easing:'ease-out'}).onfinish=()=>el.remove()
+  }
+ })
 }
 star.onclick=()=>{scene.classList.add('open');star.disabled=true}
 $('#again').onclick=play
 Promise.all([...document.images].map(img=>img.decode())).then(play,play)
 </script>
 </html>
+
 
